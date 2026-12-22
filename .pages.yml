@@ -1,0 +1,29 @@
+# Pages CMS (https://app.pagescms.org) configuration.
+# Event photos: upload, remove and drag to reorder under "Event photos".
+media:
+  - name: events
+    label: Event photos
+    input: photos/events
+    output: /photos/events
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: recipes
+    label: Recipe photos
+    input: photos/recipes
+    output: /photos/recipes
+    extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: events
+    label: Event photos
+    type: file
+    path: photos/events.json
+    operations:
+      delete: false
+    fields:
+      - name: photos
+        label: Photos (top of the list shows first)
+        type: image
+        list: true
+        options:
+          media: events
