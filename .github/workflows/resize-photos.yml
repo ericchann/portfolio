@@ -12,16 +12,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install Pillow
+      - name: List newly uploaded event photos
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        run: git diff --name-only --diff-filter=A "${{ github.event.before }}" "${{ github.sha }}" -- photos/events | xargs -r -d '\n' python tools/sync-events.py
       - run: python tools/resize-photos.py
-      - name: Commit resized photos
+      - name: Commit changes
         run: |
           git add photos
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Resize photos to 2000px"
+          git commit -m "Resize photos and list new uploads"
+          git pull --rebase
           git push

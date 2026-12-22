@@ -10,9 +10,11 @@ A static site (no build step) for GitHub Pages.
 ## Edit photos in the browser (Pages CMS)
 1. Go to https://app.pagescms.org and sign in with GitHub.
 2. Install the Pages CMS GitHub App on your account and give it access to this repository.
-3. Open the repository, then **Event photos**. Upload or pick photos, drag them to reorder (top shows first), remove ones you don't want, and click **Save**. That commits to `main`, and the site updates in a minute or two.
+3. Open the repository, then **Event photos**. Click the photo box to upload or pick photos, drag the thumbnails to reorder (first shows first), remove ones you don't want, and click **Save**. That commits to `main`, and the site updates in a minute or two.
 
-The setup lives in `.pages.yml`. The **Recipe photos** media library uploads to `photos/recipes/`; name each file after its recipe as described above.
+Photos uploaded under **Uploads (events)** instead are added to the end of the list automatically by a GitHub Action, about a minute after upload.
+
+The setup lives in `.pages.yml`. The **Uploads (recipes)** media library uploads to `photos/recipes/`; name each file after its recipe as described above.
 
 ## Publish
 Push this folder to a GitHub repository, then in the repository go to Settings > Pages and choose "Deploy from a branch", branch `main`, folder `/ (root)`. The site appears at `https://<username>.github.io/<repository>/`. Name the repository `<username>.github.io` to get `https://<username>.github.io/` instead.

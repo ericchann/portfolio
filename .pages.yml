@@ -1,14 +1,16 @@
 # Pages CMS (https://app.pagescms.org) configuration.
-# Event photos: upload, remove and drag to reorder under "Event photos".
+# Event photos: under "Event photos", add/upload photos, drag the thumbnails to reorder, then Save.
+# Photos uploaded straight to the media library are added to the end of the list automatically
+# (see .github/workflows/resize-photos.yml).
 media:
   - name: events
-    label: Event photos
+    label: Uploads (events)
     input: photos/events
     output: /photos/events
     extensions: [jpg, jpeg, png, webp]
     rename: safe
   - name: recipes
-    label: Recipe photos
+    label: Uploads (recipes)
     input: photos/recipes
     output: /photos/recipes
     extensions: [jpg, jpeg, png, webp]
@@ -22,8 +24,9 @@ content:
       delete: false
     fields:
       - name: photos
-        label: Photos (top of the list shows first)
+        label: Photos (drag to reorder; first shows first)
         type: image
-        list: true
         options:
           media: events
+          multiple: true
+          unique: true
