@@ -2,7 +2,7 @@ name: Resize photos
 on:
   push:
     branches: [main]
-    paths: ["photos/**"]
+    paths: ["photos/**", "!photos/thumbs/**"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,12 +22,13 @@ jobs:
         if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
         run: git diff --name-only --diff-filter=A "${{ github.event.before }}" "${{ github.sha }}" -- photos/events | xargs -r -d '\n' python tools/sync-events.py
       - run: python tools/resize-photos.py
+      - run: python tools/make-thumbs.py
       - name: Commit changes
         run: |
           git add photos
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Resize photos and list new uploads"
+          git commit -m "Resize photos, make previews and list new uploads"
           git pull --rebase
           git push
