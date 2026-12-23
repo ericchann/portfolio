@@ -9,11 +9,6 @@ media:
     output: /photos/events
     extensions: [jpg, jpeg, png, webp]
     rename: safe
-  - name: recipes
-    label: Uploads (recipes)
-    input: photos/recipes
-    output: /photos/recipes
-    extensions: [jpg, jpeg, png, webp]
 
 content:
   - name: events
